@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const API_URL = "https://vish-game-1.onrender.com";
 
 let gameId = null;
 
