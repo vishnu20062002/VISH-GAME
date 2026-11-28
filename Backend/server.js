@@ -5,7 +5,7 @@ const { MongoClient } = require("mongodb");
 
 const app = express();
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // ==========================================
 // MONGODB
@@ -183,6 +183,7 @@ app.post("/api/game/join", async (req, res) => {
                         name: playerName,
                         secretNumber: null
                     },
+
                     status: "ready"
                 }
             }
@@ -900,10 +901,14 @@ app.post("/api/game/guess", async (req, res) => {
     }
 });
 
-
+// ==========================================
+// GAME HISTORY
+// ==========================================
 
 app.get("/api/games", async (req, res) => {
+
     try {
+
         const games = await gamesCollection
             .find({})
             .sort({ _id: -1 })
@@ -912,13 +917,19 @@ app.get("/api/games", async (req, res) => {
         res.json(games);
 
     } catch (error) {
-        console.error("Error fetching games:", error);
+
+        console.error(
+            "Error fetching games:",
+            error
+        );
 
         res.status(500).json({
-            message: "Failed to fetch game history."
+            message:
+                "Failed to fetch game history."
         });
     }
 });
+
 // ==========================================
 // CONNECT TO MONGODB AND START SERVER
 // ==========================================
@@ -939,10 +950,11 @@ async function startServer() {
             "Connected to MongoDB successfully!"
         );
 
-        app.listen(PORT, () => {
+        // RENDER SERVER
+        app.listen(PORT, "0.0.0.0", () => {
 
             console.log(
-                `Server running on http://localhost:${PORT}`
+                `Server running on port ${PORT}`
             );
 
         });
