@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VISH GAME - Secret Number Battle</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================================================
+     START / INTRO SCREEN
+========================================================= -->
+
+<div id="startScreen">
+
+    <!-- Large background letters -->
+    <div class="background-word">VISH</div>
+
+    <!-- Corner lights -->
+    <div class="corner-light light-one"></div>
+    <div class="corner-light light-two"></div>
+    <div class="corner-light light-three"></div>
+
+    <!-- Floating particles -->
+    <div class="particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="start-content">
+
+        <!-- Animated Brain -->
+        <div class="brain-area">
+
+            <div class="brain-ring ring-one"></div>
+
+            <div class="brain-ring ring-two"></div>
+
+            <div class="brain-glow"></div>
+
+            <div class="brain">
+                🧠
+            </div>
+
+            <div class="brain-light light-left"></div>
+            <div class="brain-light light-right"></div>
+
+        </div>
+
+
+        <!-- VISH GAME -->
+        <div class="brand-name">
+
+            <span class="vish-text">
+                VISH
+            </span>
+
+            <span class="game-text">
+                GAME
+            </span>
+
+        </div>
+
+
+        <!-- Subtitle -->
+        <div class="subtitle">
+            SECRET NUMBER BATTLE
+        </div>
+
+
+        <!-- Tagline -->
+        <div class="tagline">
+            Think. Guess. Discover.
+        </div>
+
+
+        <!-- Game information -->
+        <div class="game-info">
+
+            <div class="info-box">
+
+                <div class="info-icon">
+                    👥
+                </div>
+
+                <div class="info-number">
+                    2
+                </div>
+
+                <div class="info-text">
+                    PLAYERS
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-icon">
+                    🔐
+                </div>
+
+                <div class="info-number">
+                    1–100
+                </div>
+
+                <div class="info-text">
+                    SECRET NUMBERS
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-icon">
+                    🎯
+                </div>
+
+                <div class="info-number">
+                    GUESS
+                </div>
+
+                <div class="info-text">
+                    AND WIN
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Start button -->
+        <button
+            class="start-button"
+            onclick="startVishGame()"
+        >
+
+            <span>
+                START GAME
+            </span>
+
+            <span class="button-arrow">
+                ➜
+            </span>
+
+        </button>
+
+
+        <!-- Game History Button -->
+        <button
+            id="historyBtn"
+            onclick="showGameHistory()"
+            style="
+                margin-top: 15px;
+                padding: 10px 22px;
+                border: 1px solid rgba(255,255,255,0.4);
+                border-radius: 8px;
+                background: rgba(255,255,255,0.08);
+                color: white;
+                cursor: pointer;
+                font-size: 14px;
+            "
+        >
+            GAME HISTORY
+        </button>
+
+
+        <div class="bottom-text">
+            A TWO-PLAYER CHALLENGE
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     GAME HISTORY SCREEN
+     IMPORTANT: THIS IS OUTSIDE MAIN APP
+========================================================= -->
+
+<section
+    id="historySection"
+    style="
+        display: none;
+        min-height: 100vh;
+        padding: 40px 30px;
+        max-width: 1000px;
+        margin: 0 auto;
+    "
+>
+
+    <h2 style="text-align: center;">
+        GAME HISTORY
+    </h2>
+
+
+    <div id="historyContainer">
+        <!-- Previous games will be inserted here -->
+    </div>
+
+
+    <div style="text-align: center; margin-top: 30px;">
+
+        <button
+            onclick="closeGameHistory()"
+            style="
+                padding: 12px 25px;
+                border: 1px solid rgba(255,255,255,0.4);
+                border-radius: 8px;
+                background: rgba(255,255,255,0.08);
+                color: white;
+                cursor: pointer;
+                font-size: 14px;
+            "
+        >
+            BACK
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MAIN APPLICATION
+========================================================= -->
+
+<div id="mainApp">
+
+    <!-- Header -->
+    <header class="game-header">
+
+        <div>
+
+            <h1>
+                🎯 VISH GAME
+            </h1>
+
+            <p>
+                SECRET NUMBER BATTLE
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         SECRET NUMBER SETUP
+    ====================================================== -->
+
+    <section
+        id="setupSection"
+        class="setup-section"
+    >
+
+        <div class="setup-card">
+
+            <div class="setup-icon">
+                🔐
+            </div>
+
+
+            <h2 id="setupPlayer">
+                PLAYER 1
+            </h2>
+
+
+            <p id="setupText">
+                Enter your secret number
+            </p>
+
+
+            <input
+                type="text"
+                id="secretInput"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="3"
+                autocomplete="off"
+                placeholder="Enter number 1–100"
+            >
+
+
+            <button onclick="setSecretNumber()">
+                LOCK SECRET NUMBER
+            </button>
+
+
+            <p id="setupMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ACTUAL GAME
+         IMPORTANT: hidden until both secrets are locked
+    ====================================================== -->
+
+    <section
+        id="gameSection"
+        class="game-layout"
+    >
+
+        <!-- LEFT SIDE -->
+        <div class="game-main">
+
+            <!-- Current turn -->
+            <div class="turn-header">
+
+                <div>
+
+                    <p class="small-title">
+                        CURRENT TURN
+                    </p>
+
+                    <h2 id="currentPlayer">
+                        PLAYER 1
+                    </h2>
+
+                </div>
+
+
+                <div id="turnMessage">
+                    Make your guess
+                </div>
+
+            </div>
+
+
+            <!-- Player cards -->
+            <div class="players">
+
+                <!-- PLAYER 1 -->
+                <div
+                    id="player1Card"
+                    class="player-card active"
+                >
+
+                    <div class="player-top">
+
+                        <span>
+                            PLAYER 1
+                        </span>
+
+                        <span
+                            id="player1Badge"
+                            class="badge"
+                        >
+                            YOUR TURN
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="player1Status"
+                        class="player-status"
+                    >
+                        Waiting...
+                    </div>
+
+                </div>
+
+
+                <!-- PLAYER 2 -->
+                <div
+                    id="player2Card"
+                    class="player-card"
+                >
+
+                    <div class="player-top">
+
+                        <span>
+                            PLAYER 2
+                        </span>
+
+                        <span
+                            id="player2Badge"
+                            class="badge"
+                        >
+                            WAITING
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="player2Status"
+                        class="player-status"
+                    >
+                        Waiting...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Guess box -->
+            <div class="guess-box">
+
+                <h3>
+                    🎯 ENTER YOUR GUESS
+                </h3>
+
+
+                <input
+                    type="number"
+                    id="guessInput"
+                    min="1"
+                    max="100"
+                    placeholder="1 - 100"
+                >
+
+
+                <button onclick="makeGuess()">
+                    GUESS
+                </button>
+
+
+                <div
+                    id="result"
+                    class="result"
+                >
+                    Make your move...
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             RIGHT SIDE LIVE STATS
+        ================================================== -->
+
+        <aside class="stats-panel">
+
+            <h2>
+                LIVE STATS
+            </h2>
+
+
+            <div class="stat-row">
+
+                <span>
+                    Player 1 Moves
+                </span>
+
+                <strong id="p1Moves">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat-row">
+
+                <span>
+                    Player 2 Moves
+                </span>
+
+                <strong id="p2Moves">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat-row">
+
+                <span>
+                    Player 1 Result
+                </span>
+
+                <strong id="p1Result">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="stat-row">
+
+                <span>
+                    Player 2 Result
+                </span>
+
+                <strong id="p2Result">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="stat-row">
+
+                <span>
+                    Total Turns
+                </span>
+
+                <strong id="totalTurns">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="side-turn">
+
+                TOTAL TURNS
+
+                <span id="totalTurnsSide">
+                    0
+                </span>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <!-- =====================================================
+         WINNER SCREEN
+    ====================================================== -->
+
+    <section
+        id="winnerSection"
+        class="winner-section"
+    >
+
+        <div class="winner-card">
+
+            <div class="winner-icon">
+                🏆
+            </div>
+
+
+            <h1 id="winnerTitle">
+                PLAYER 1 WINS!
+            </h1>
+
+
+            <p id="winnerMessage">
+                Congratulations!
+            </p>
+
+
+            <div class="final-stats">
+
+                <div>
+
+                    <span>
+                        PLAYER 1
+                    </span>
+
+                    <strong id="finalP1Moves">
+                        0
+                    </strong>
+
+                    <small>
+                        MOVES
+                    </small>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        PLAYER 2
+                    </span>
+
+                    <strong id="finalP2Moves">
+                        0
+                    </strong>
+
+                    <small>
+                        MOVES
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button onclick="restartGame()">
+                PLAY AGAIN
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
